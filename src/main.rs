@@ -18,10 +18,18 @@ fn main() {
     let clase: Vec<u16> = "GunwitchCursor\0".encode_utf16().collect();
     unsafe {
         let abierta = FindWindowW(clase.as_ptr(), null());
+        // Apagada a mano sigue apagada al reiniciar: el acceso de inicio la abre con --inicio y respeta esta marca.
+        let marca = std::env::current_exe().unwrap_or_default().with_file_name("apagada");
+        let inicio = std::env::args().any(|a| a == "--inicio");
         if !abierta.is_null() {
-            PostMessageW(abierta, WM_CLOSE, 0, 0);
+            if !inicio {
+                let _ = std::fs::write(&marca, "");
+                PostMessageW(abierta, WM_CLOSE, 0, 0);
+            }
             return;
         }
+        if inicio && marca.exists() { return }
+        let _ = std::fs::remove_file(&marca);
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let escala = GetDpiForSystem() as f32 / 96.;
         let lado = (LADO * escala) as i32;

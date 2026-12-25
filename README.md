@@ -14,6 +14,8 @@ Una brujita navideña que vuela junto al puntero en Windows. Hecha en Rust.
 
 Abre `gunwitch-cursor.exe`. Para cerrarla, ábrelo otra vez.
 
+Para que arranque con Windows, pon en la carpeta de inicio (`shell:startup`) un acceso directo a `gunwitch-cursor.exe --inicio`. Si la cierras tú, no volverá a abrirse sola hasta que la abras otra vez; lo recuerda con un archivo vacío, `apagada`, junto al programa.
+
 Si el programa se cierra a la fuerza, la estrella puede quedarse como cursor: abre y cierra la brujita, o vuelve a iniciar sesión.
 
 ## Qué hace en tu PC
